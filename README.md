@@ -16,7 +16,6 @@
 ## Deskripsi Proyek
 
 **Virtual Nurse Call System** merupakan sistem simulasi pemanggilan perawat berbasis Robot Operating System 2 (ROS 2). Sistem ini memungkinkan pasien mengirimkan sinyal pemanggilan darurat melalui input keyboard. Pesan tersebut diteruskan melalui komunikasi publisher dan subscriber untuk menampilkan notifikasi pada terminal.
->>>>>>> 4b513c0e2a02498291cca46a88712416a6117c43
 
 ## Tujuan Proyek
 
@@ -27,7 +26,6 @@
 2. Mensimulasikan pemanggilan perawat melalui input keyboard.
 3. Mengintegrasikan input device dengan sistem notifikasi.
 4. Mempelajari penerapan sistem cerdas dalam bidang teknik biomedis.
->>>>>>> 4b513c0e2a02498291cca46a88712416a6117c43
 
 ## Gambaran Sistem
 
@@ -103,4 +101,3 @@ Dokumentasi proyek mencakup:
 ## Status Proyek
 
 Dalam tahap pengembangan.
->>>>>>> 4b513c0e2a02498291cca46a88712416a6117c43
