@@ -11,53 +11,60 @@
 ## 1. Anggota Kelompok
 | Nama | NIM | Username GitHub | Kontribusi utama |
 |---|:---:|:---:|---|
-| Indah Nabila Putri. T | 123430047 | indahnabila | |
-| Nahdatul Azizah Putri | 123430006 | dkwlzh |  |
-| Erni Afriyanti Hulu | 123430067 | erni123430067-afk |  |
+| Indah Nabila Putri. T | 123430047 | indahnabila | <p align="justify"> Implementasi ROS 2, pembuatan node publisher dan subscriber, pengujian komunikasi antar-node, serta pengunggahan hasil implementasi ke GitHub. </p> |
+| Nahdatul Azizah Putri | 123430006 | dkwlzh | <p align="justify"> Penyusunan dokumentasi proyek, pembuatan README, pengorganisasian struktur repository, dan dokumentasi GitHub. </p> |
+| Erni Afriyanti Hulu | 123430067 | erni123430067-afk | <p align="justify"> Perancangan dan pengembangan Graphical User Interface (GUI) sistem. </p> |
 
 ## 2. Pendahuluan
-**Virtual Nurse Call System** merupakan simulasi sistem pemanggilan perawat menggunakan ROS 2. Sistem dirancang untuk menyimulasikan komunikasi antara pasien dan perawat melalui input keyboard yang menghasilkan notifikasi pada terminal.
+<p align="justify">
+<strong>Virtual Nurse Call System</strong> merupakan simulasi sistem pemanggilan perawat menggunakan ROS 2. Sistem dirancang untuk menyimulasikan komunikasi antara pasien dan perawat melalui input keyboard yang menghasilkan notifikasi pada terminal.
+</p>
 
+<p align="justify">
 Sistem menggunakan komunikasi publisher dan subscriber untuk mengirimkan informasi pemanggilan melalui topic ROS 2.
+</p>
 
 ## 3. Tujuan Proyek
-
-1. Menerapkan komunikasi publisher dan subscriber pada ROS 2.
-2. Menyimulasikan pemanggilan perawat menggunakan input keyboard.
-3. Mengirimkan pesan melalui topic ROS 2.
-4. Menampilkan notifikasi pemanggilan pada terminal.
-5. Memahami komunikasi antar-node dalam pengembangan sistem robotika medis.
+<p align="justify">
+1. Menerapkan komunikasi publisher dan subscriber pada ROS 2. </p>
+2. Menyimulasikan pemanggilan perawat menggunakan input keyboard. </p>
+3. Mengirimkan pesan melalui topic ROS 2. </p>
+4. Menampilkan notifikasi pemanggilan pada terminal. </p>
+5. Memahami komunikasi antar-node dalam pengembangan sistem robotika medis. </p>
 
 ## 4. Gambaran Sistem
+<p align="justify">
+Sistem terdiri atas dua node utama, yaitu: </p>
 
-Sistem terdiri atas dua node utama, yaitu:
-- Patient Call Node (patient_call_node): Menerima input keyboard dan mengirimkan pesan pemanggilan atau pembatalan.
-- Nurse Alert Node (nurse_alert_node): Menerima pesan dan menampilkan notifikasi pada terminal.
+- <p align="justify"> **Patient Call Node (`patient_call_node`):** Menerima input keyboard dan mengirimkan pesan pemanggilan atau pembatalan. </p>
+- <p align="justify"> **Nurse Alert Node (`nurse_alert_node`):** Menerima pesan dan menampilkan notifikasi pada terminal. </p>
 
-Kedua node berkomunikasi melalui topic /nurse_call menggunakan tipe pesan std_msgs/msg/String.
-
+<p align="justify"> Kedua node berkomunikasi melalui topic `/nurse_call` menggunakan tipe pesan `std_msgs/msg/String`.
+</p>
 ### Alur Kerja Sistem
 
 ![System Flow Virtual Nurse Call System](docs/images/system_flow2.png)
 
 ### Visualisasi Komunikasi Antar-Node (RQT Graph)
-
-RQT Graph menunjukkan hubungan komunikasi antara node publisher dan subscriber pada sistem.
+<p align="justify">
+RQT Graph menunjukkan hubungan komunikasi antara node publisher dan subscriber pada sistem.</p>
 
 ![RQT Graph Virtual Nurse Call System](docs/images/rqt_graph.jpeg)
 
 ## 5. Teknologi yang Digunakan
 
-| Komponen | Teknologi | 
-|---|:---:|
-|Sistem komunikasi|ROS 2|
-|Bahasa pemrograman|Python|
-|Middleware|DDS|
-|Message type|std_msgs/msg/String|
-|Input|Keyboard|
-|Output|Terminal|
-|Build system|colcon|
-|Package build type|ament_python|
+<p align="justify"> Pengembangan Virtual Nurse Call System menggunakan beberapa teknologi dan perangkat lunak berikut: </p>
+
+| Teknologi | Fungsi |
+|---|---|
+| ROS 2 | Framework komunikasi antar-node |
+| Python | Bahasa pemrograman sistem |
+| rclpy | Library Python untuk ROS 2 |
+| std_msgs | Tipe pesan yang digunakan untuk komunikasi |
+| Publisher | Mengirim pesan pemanggilan pasien |
+| Subscriber | Menerima pesan dan menampilkan notifikasi |
+| RQT Graph | Memvisualisasikan hubungan komunikasi antar-node |
+
 
 ## 6. Dokumentasi Proyek
 
@@ -85,10 +92,12 @@ virtual-nurse-call-system/
 
 ## 8. Status Proyek
 
-Proyek dikembangkan melalui beberapa tahapan, meliputi persiapan lingkungan ROS 2, pembuatan package, implementasi publisher dan subscriber, serta pengujian komunikasi antar-node.
+<p align="justify">
+Pengembangan Virtual Nurse Call System mencakup beberapa tahapan, yaitu persiapan lingkungan ROS 2, pembuatan package, implementasi node publisher dan subscriber, serta pengujian komunikasi antar-node. Dokumentasi implementasi dan hasil pengujian akan dilengkapi sesuai dengan perkembangan pengembangan sistem.
+</p>
 
-Dokumentasi hasil pengujian dan tangkapan layar sistem akan ditambahkan setelah proses implementasi dan pengujian selesai.
+## 9. Batasan Sistem
 
-### 9. Batasan Sistem
-
-Virtual Nurse Call System merupakan simulasi berbasis perangkat lunak untuk keperluan pembelajaran ROS 2. Sistem belum dirancang sebagai perangkat pemanggilan perawat yang digunakan secara langsung dalam pelayanan klinis atau keadaan darurat medis.
+<p align="justify">
+Virtual Nurse Call System merupakan simulasi berbasis perangkat lunak yang dikembangkan untuk keperluan pembelajaran ROS 2. Sistem menggunakan input keyboard sebagai simulasi pemanggilan pasien dan menampilkan notifikasi melalui terminal. Sistem belum terhubung dengan perangkat nurse call fisik maupun infrastruktur rumah sakit sehingga tidak ditujukan untuk penggunaan klinis atau penanganan kondisi darurat medis yang sebenarnya.
+</p>
