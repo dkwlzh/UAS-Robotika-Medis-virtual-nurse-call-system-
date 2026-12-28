@@ -3,7 +3,7 @@
 ## Anggota kelompok
 | Nama | NIM | Username GitHub | Kontribusi utama |
 |---|:---:|:---:|---|
-| Indah Nabila Putri. T | 123430047 |  | |
+| Indah Nabila Putri. T | 123430047 | indahnabila | |
 | Nahdatul Azizah Putri | 123430006 | dkwlzh |  |
 | Erni Afriyanti Hulu | 123430067 | erni123430067-afk |  |
 
