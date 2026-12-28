@@ -25,22 +25,22 @@ Sistem menggunakan komunikasi publisher dan subscriber untuk mengirimkan informa
 </p>
 
 ## 3. Tujuan Proyek
-<p align="justify">
-1. Menerapkan komunikasi publisher dan subscriber pada ROS 2. </p>
-2. Menyimulasikan pemanggilan perawat menggunakan input keyboard. </p>
-3. Mengirimkan pesan melalui topic ROS 2. </p>
-4. Menampilkan notifikasi pemanggilan pada terminal. </p>
-5. Memahami komunikasi antar-node dalam pengembangan sistem robotika medis. </p>
+
+1. Menerapkan komunikasi publisher dan subscriber pada ROS 2.
+2. Menyimulasikan pemanggilan perawat menggunakan input keyboard.
+3. Mengirimkan pesan melalui topic ROS 2.
+4. Menampilkan notifikasi pemanggilan pada terminal.
+5. Memahami komunikasi antar-node dalam pengembangan sistem robotika medis.
 
 ## 4. Gambaran Sistem
-<p align="justify">
-Sistem terdiri atas dua node utama, yaitu: </p>
 
-- <p align="justify"> **Patient Call Node (`patient_call_node`):** Menerima input keyboard dan mengirimkan pesan pemanggilan atau pembatalan. </p>
-- <p align="justify"> **Nurse Alert Node (`nurse_alert_node`):** Menerima pesan dan menampilkan notifikasi pada terminal. </p>
+Sistem terdiri atas dua node utama, yaitu: 
 
-<p align="justify"> Kedua node berkomunikasi melalui topic `/nurse_call` menggunakan tipe pesan `std_msgs/msg/String`.
-</p>
+- **Patient Call Node (`patient_call_node`):** Menerima input keyboard dan mengirimkan pesan pemanggilan atau pembatalan.
+- **Nurse Alert Node (`nurse_alert_node`):** Menerima pesan dan menampilkan notifikasi pada terminal.
+
+Kedua node berkomunikasi melalui topic `/nurse_call` menggunakan tipe pesan `std_msgs/msg/String`.
+
 ### Alur Kerja Sistem
 
 ![System Flow Virtual Nurse Call System](docs/images/system_flow2.png)
