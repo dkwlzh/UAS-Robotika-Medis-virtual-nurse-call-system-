@@ -38,7 +38,11 @@ Kedua node berkomunikasi melalui topic /nurse_call menggunakan tipe pesan std_ms
 
 ### Alur Kerja Sistem
 
+### Visualisasi Komunikasi Antar-Node (RQT Graph)
 
+RQT Graph menunjukkan hubungan komunikasi antara node publisher dan subscriber pada sistem.
+
+![RQT Graph Virtual Nurse Call System](docs/images/rqt_graph.jpeg)
 
 ## 5. Teknologi yang Digunakan
 
