@@ -1,61 +1,68 @@
 # Virtual Nurse Call System
 
 
-## Deskripsi Proyek
+**Simulasi Sistem Pemanggilan Perawat Berbasis Robot Operating System 2 (ROS 2)**
 
-**Virtual Nurse Call System** merupakan sistem simulasi pemanggilan perawat berbasis Robot Operating System 2 (ROS 2). Sistem ini dirancang untuk mensimulasikan proses pemanggilan perawat oleh pasien melalui input keyboard. Ketika tombol tertentu ditekan, sistem akan mengirimkan pesan melalui komunikasi publisher dan subscriber untuk menampilkan notifikasi darurat pada terminal.
+| Keterangan | Informasi | 
+|---|---|
+|Nama Proyek|Virtual Nurse Call System|
+|Mata Kuliah|Robotika Medis|
 
-**UAS — Robotika Medis, Teknik Biomedis Itera**
-## Anggota kelompok
+## 1. Anggota Kelompok
 | Nama | NIM | Username GitHub | Kontribusi utama |
 |---|:---:|:---:|---|
 | Indah Nabila Putri. T | 123430047 | indahnabila | |
 | Nahdatul Azizah Putri | 123430006 | dkwlzh |  |
 | Erni Afriyanti Hulu | 123430067 | erni123430067-afk |  |
 
-## Deskripsi Proyek
+## 2. Pendahuluan
+**Virtual Nurse Call System** merupakan simulasi sistem pemanggilan perawat menggunakan ROS 2. Sistem dirancang untuk menyimulasikan komunikasi antara pasien dan perawat melalui input keyboard yang menghasilkan notifikasi pada terminal.
 
-**Virtual Nurse Call System** merupakan sistem simulasi pemanggilan perawat berbasis Robot Operating System 2 (ROS 2). Sistem ini memungkinkan pasien mengirimkan sinyal pemanggilan darurat melalui input keyboard. Pesan tersebut diteruskan melalui komunikasi publisher dan subscriber untuk menampilkan notifikasi pada terminal.
+Sistem menggunakan komunikasi publisher dan subscriber untuk mengirimkan informasi pemanggilan melalui topic ROS 2.
 
-## Tujuan Proyek
+## 3. Tujuan Proyek
 
-1. Mengimplementasikan komunikasi publisher dan subscriber menggunakan ROS 2.
-2. Mensimulasikan mekanisme pemanggilan perawat melalui input keyboard.
-3. Mengintegrasikan perangkat input dengan sistem notifikasi.
-4. Memahami penerapan sistem cerdas dan komunikasi antarnode dalam bidang teknik biomedis.
-2. Mensimulasikan pemanggilan perawat melalui input keyboard.
-3. Mengintegrasikan input device dengan sistem notifikasi.
-4. Mempelajari penerapan sistem cerdas dalam bidang teknik biomedis.
+1. Menerapkan komunikasi publisher dan subscriber pada ROS 2.
+2. Menyimulasikan pemanggilan perawat menggunakan input keyboard.
+3. Mengirimkan pesan melalui topic ROS 2.
+4. Menampilkan notifikasi pemanggilan pada terminal.
+5. Memahami komunikasi antar-node dalam pengembangan sistem robotika medis.
 
-## Gambaran Sistem
+## 4. Gambaran Sistem
 
-Sistem terdiri dari dua node utama:
+Sistem terdiri atas dua node utama, yaitu:
+- Patient Call Node (patient_call_node): Menerima input keyboard dan mengirimkan pesan pemanggilan atau pembatalan.
+- Nurse Alert Node (nurse_alert_node): Menerima pesan dan menampilkan notifikasi pada terminal.
 
-- **Patient Input Node (Publisher):** Menerima input dari keyboard sebagai simulasi perintah pemanggilan perawat dan mengirimkan pesan melalui topik ROS 2.
-- **Nurse Alert Node (Subscriber):** Menerima pesan dari publisher dan menampilkan notifikasi darurat pada terminal.
+Kedua node berkomunikasi melalui topic /nurse_call menggunakan tipe pesan std_msgs/msg/String.
 
 ### Alur Kerja Sistem
 
-Keyboard → Patient Input Node → ROS 2 Topic → Nurse Alert Node → Notifikasi Terminal
 
-## Teknologi yang Digunakan
 
-- Robot Operating System 2 (ROS 2)
-- Python
-- Keyboard Input
-- ROS 2 Publisher dan Subscriber
-- Terminal sebagai output notifikasi
+## 5. Teknologi yang Digunakan
 
-## Dokumentasi
+| Komponen | Teknologi | 
+|---|:---:|
+|Sistem komunikasi|ROS 2|
+|Bahasa pemrograman|Python|
+|Middleware|DDS|
+|Message type|std_msgs/msg/String|
+|Input|Keyboard|
+|Output|Terminal|
+|Build system|colcon|
+|Package build type|ament_python|
+
+## 6. Dokumentasi Proyek
 
 Dokumentasi lengkap proyek dapat diakses melalui bagian berikut:
 
-1. [Pendahuluan](docs/pendahuluan.md)
-2. [Instalasi](docs/instalasi.md)
-3. [Pembuatan Sistem](docs/pembuatan_sistem.md)
-4. [Troubleshooting](docs/troubleshooting.md)
+1. [Pendahuluan](docs/pendahuluan.md) : Latar belakang, tujuan, dan gambaran sistem
+2. [Instalasi](docs/instalasi.md) : Persiapan dan instalasi ROS 2
+3. [Pembuatan Sistem](docs/pembuatan_sistem.md) : Pembuatan package dan node ROS 2
+4. [Troubleshooting](docs/troubleshooting.md) : Kendala dan solusi selama pengembangan
 
-## Struktur Repository
+## 7. Struktur Repository
 
 ```text
 virtual-nurse-call-system/
@@ -70,34 +77,12 @@ virtual-nurse-call-system/
     └── src/
 ```
 
-## Status Proyek
+## 8. Status Proyek
 
-Dalam tahap pengembangan dan dokumentasi.
-=======
-- **Patient Input Node (Publisher):** Menerima input keyboard dan mengirimkan pesan melalui ROS 2 topic.
-- **Nurse Alert Node (Subscriber):** Menerima pesan dan menampilkan notifikasi darurat pada terminal.
+Proyek dikembangkan melalui beberapa tahapan, meliputi persiapan lingkungan ROS 2, pembuatan package, implementasi publisher dan subscriber, serta pengujian komunikasi antar-node.
 
-### Alur Kerja
+Dokumentasi hasil pengujian dan tangkapan layar sistem akan ditambahkan setelah proses implementasi dan pengujian selesai.
 
-Keyboard → Patient Input Node → ROS 2 Topic → Nurse Alert Node → Notifikasi Terminal
+### 9. Batasan Sistem
 
-## Teknologi
-
-- ROS 2
-- Python
-- Keyboard Input
-- Publisher dan Subscriber
-- Terminal Output
-
-## Dokumentasi
-
-Dokumentasi proyek mencakup:
-- Pendahuluan dan profil anggota kelompok.
-- Instalasi ROS 2.
-- Pembuatan package dan node.
-- Pengujian sistem dan RQT Graph.
-- Kendala dan troubleshooting.
-
-## Status Proyek
-
-Dalam tahap pengembangan.
+Virtual Nurse Call System merupakan simulasi berbasis perangkat lunak untuk keperluan pembelajaran ROS 2. Sistem belum dirancang sebagai perangkat pemanggilan perawat yang digunakan secara langsung dalam pelayanan klinis atau keadaan darurat medis.
