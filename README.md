@@ -38,6 +38,7 @@ Kedua node berkomunikasi melalui topic /nurse_call menggunakan tipe pesan std_ms
 
 ### Alur Kerja Sistem
 
+![System Flow Virtual Nurse Call System](docs/images/system_flow2.png)
 
 ### Visualisasi Komunikasi Antar-Node (RQT Graph)
 
