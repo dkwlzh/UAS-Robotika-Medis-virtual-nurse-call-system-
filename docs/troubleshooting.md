@@ -378,36 +378,40 @@ Menjalankan Subscriber terlebih dahulu membantu memastikan penerima sudah aktif 
 
 ---
 
-## 9. Input Keyboard Tidak Memberikan Respons
+## 9. Tombol CALL dan CANCEL pada GUI Tidak Memberikan Respons
 
 ### Kendala
 
-Ketika memasukkan perintah pada terminal Publisher, perintah tidak diproses atau muncul pesan bahwa input tidak valid.
+Ketika pengguna menekan tombol CALL atau CANCEL pada GUI, sistem tidak menampilkan perubahan status panggilan atau notifikasi yang diharapkan.
 
 ### Penyebab
 
-- Terminal Publisher belum menerima fokus keyboard.
-- Perintah tidak sesuai dengan pilihan yang tersedia.
-- Pengguna belum menekan Enter setelah memasukkan perintah.
-- Publisher tidak sedang berjalan.
+Beberapa kemungkinan penyebabnya adalah:
+
+- GUI belum terhubung dengan lingkungan ROS 2.
+- Node Publisher atau Subscriber belum berjalan.
+- Topic komunikasi GUI dan node utama berbeda.
+- Pesan yang dikirimkan tidak sesuai dengan format yang diterima Subscriber.
 
 ### Solusi
 
-Pastikan terminal Publisher sedang aktif dan menampilkan menu Virtual Nurse Call System.
+Pastikan environment Pixi dan ROS 2 telah diaktifkan, kemudian jalankan node yang diperlukan.
 
-Masukkan salah satu perintah berikut:
+Periksa node yang sedang berjalan:
 
-| Perintah | Fungsi |
-|---|---|
-| `CALL` | Mengirim permintaan bantuan perawat |
-| `CANCEL` | Membatalkan panggilan |
-| `EXIT` | Menghentikan Publisher |
+```bat
+ros2 node list
+```
 
-Tekan Enter setelah memasukkan setiap perintah.
+Periksa topic komunikasi:
 
-Program menggunakan fungsi `strip().lower()`, sehingga penulisan huruf besar maupun kecil tetap dapat diproses.
+```bat
+ros2 topic list
+```
 
----
+Pastikan GUI dan node utama menggunakan topic serta tipe pesan yang sesuai.
+
+Setelah koneksi tersedia, lakukan pengujian kembali melalui tombol CALL dan CANCEL pada GUI.
 
 ## 10. RQT Graph Tidak Menampilkan Kedua Node
 
