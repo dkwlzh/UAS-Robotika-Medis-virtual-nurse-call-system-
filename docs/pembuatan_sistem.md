@@ -59,7 +59,7 @@ Perintah yang diterima Publisher kemudian dikirimkan melalui topic `/nurse_call`
 | Input | Keyboard | Memasukkan perintah panggilan |
 | Output | Terminal | Menampilkan notifikasi status panggilan
 
-### 3. Persiapan Workspace ROS 2
+## 3. Persiapan Workspace ROS 2
 
 Workspace digunakan sebagai tempat penyimpanan package dan program ROS 2 yang dikembangkan.
 
@@ -101,7 +101,7 @@ cd /d C:\dev\ros2_smart_ws\src
 
 Folder src digunakan sebagai tempat penyimpanan package ROS 2.
 
-### 4. Pembuatan Package ROS 2
+## 4. Pembuatan Package ROS 2
 
 Package dibuat menggunakan build type ament_python karena seluruh node dikembangkan menggunakan bahasa pemrograman Python.
 
@@ -119,7 +119,7 @@ std_msgs: menyediakan tipe pesan String untuk mengirimkan informasi panggilan pa
 
 Setelah package berhasil dibuat, struktur folder awal akan terbentuk secara otomatis.
 
-### 5. Pembuatan Node Publisher
+## 5. Pembuatan Node Publisher
 
 Node Publisher diberi nama patient_call_node dan dibuat menggunakan file patient_call_node.py.
 
@@ -223,7 +223,7 @@ Input diproses dengan mengubah teks menjadi huruf kecil dan menghapus spasi pada
 
 Publisher menerbitkan pesan melalui topic `/nurse_call`.
 
-### 6. Pembuatan Node Subscriber
+## 6. Pembuatan Node Subscriber
 
 Node Subscriber diberi nama `nurse_alert_node` dan dibuat menggunakan file `nurse_alert_node.py`.
 
