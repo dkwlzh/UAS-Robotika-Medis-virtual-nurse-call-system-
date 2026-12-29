@@ -20,18 +20,21 @@ Tujuan pengembangan proyek ini adalah:
 
 ## 1.3 Gambaran Umum Sistem
 
-Virtual Nurse Call System terdiri atas dua node utama, yaitu:
+Virtual Nurse Call System merupakan simulasi sistem pemanggilan perawat di rumah sakit menggunakan ROS 2 dan bahasa pemrograman Python. Sistem ini dirancang untuk menyimulasikan proses pasien meminta bantuan perawat melalui antarmuka Graphical User Interface (GUI).
 
-- **Patient Call Node (`patient_call_node`)**: Berfungsi menerima input keyboard dari pengguna dan mengirimkan pesan pemanggilan atau pembatalan panggilan.
-- **Nurse Alert Node (`nurse_alert_node`)**: Berfungsi menerima pesan dari publisher dan menampilkan notifikasi pada terminal.
+Sistem menggunakan dua node utama, yaitu `patient_call_node` sebagai Publisher dan `nurse_alert_node` sebagai Subscriber. Publisher bertugas mengirimkan informasi status panggilan, sedangkan Subscriber menerima pesan dan menampilkan notifikasi bahwa pasien membutuhkan bantuan perawat.
 
-Kedua node berkomunikasi melalui topic `/nurse_call` dengan tipe pesan `std_msgs/msg/String`.
+Selain itu, GUI digunakan sebagai antarmuka interaksi pengguna dengan menyediakan tombol CALL dan CANCEL. Informasi status panggilan juga ditampilkan melalui dashboard GUI dan notifikasi pada terminal.
 
 ## 1.4 Cara Kerja Sistem
 
-Sistem dimulai ketika pengguna menjalankan kedua node ROS 2. Pengguna kemudian memasukkan perintah melalui keyboard pada terminal publisher. Ketika perintah pemanggilan diberikan, publisher mengirimkan pesan melalui topic `/nurse_call`. Subscriber menerima pesan tersebut dan menampilkan notifikasi bahwa pasien sedang memanggil perawat.
+Cara kerja Virtual Nurse Call System dimulai ketika pengguna memilih tombol CALL atau CANCEL pada antarmuka GUI.
 
-Pengguna juga dapat memasukkan perintah pembatalan untuk mengirimkan status reset. Dengan demikian, sistem dapat menyimulasikan proses pemanggilan dan pembatalan panggilan perawat.
+Perintah yang diberikan kemudian diproses melalui komunikasi Publisher dan Subscriber menggunakan topic ROS 2. Publisher mengirimkan informasi status panggilan, kemudian Subscriber menerima dan memproses pesan tersebut.
+
+Apabila pengguna memilih CALL, sistem menampilkan notifikasi bahwa pasien membutuhkan bantuan perawat. Apabila pengguna memilih CANCEL, sistem menampilkan informasi bahwa panggilan telah dibatalkan.
+
+Hasil proses juga ditampilkan pada dashboard GUI untuk memudahkan pemantauan status panggilan pasien.
 
 ## 1.5 Batasan Sistem
 
