@@ -1,6 +1,6 @@
 from setuptools import setup
 
-package_name = 'smart_nurse_call'
+package_name = 'ros2_smart_system'
 
 setup(
     name=package_name,
@@ -15,13 +15,14 @@ setup(
     zip_safe=True,
     maintainer='erni',
     maintainer_email='erni@todo.todo',
-    description='Smart Nurse Call System',
+    description='Virtual Nurse Call System',
     license='TODO: License declaration',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'nurse_alert = smart_nurse_call.nurse_alert:main',
-            'nurse_gui = smart_nurse_call.nurse_gui:main',
+            'patient_call_node = ros2_smart_system.patient_call_node:main',
+            'nurse_alert_node = ros2_smart_system.nurse_alert_node:main',
+            'nurse_gui = ros2_smart_system.nurse_gui:main',
         ],
     },
 )

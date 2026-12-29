@@ -13,12 +13,12 @@ class NurseGUI(Node):
         super().__init__('nurse_gui')
 
         self.publisher_ = self.create_publisher(
-            String, '/nurse_call/status', 10
+            String, '/nurse_call', 10
         )
 
         self.subscription = self.create_subscription(
             String,
-            '/nurse_call/status',
+            '/nurse_call',
             self.listener_callback,
             10
         )
@@ -287,7 +287,7 @@ class NurseGUI(Node):
 
         tk.Label(
             self.window,
-            text="SMART NURSE CALL SYSTEM | ROS 2 FOXY",
+            text="SMART NURSE CALL SYSTEM | ROS 2 LYRICAL",
             font=("Arial", 9),
             fg="#64748B",
             bg="#F1F5F9"
