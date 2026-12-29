@@ -409,65 +409,7 @@ Program menggunakan fungsi `strip().lower()`, sehingga penulisan huruf besar mau
 
 ---
 
-## 10. Program Tidak Berjalan Menggunakan Tombol Run di VS Code
-
-### Kendala
-
-Ketika menjalankan file Python melalui tombol Run Python File di Visual Studio Code, muncul error terkait modul ROS 2 atau program tidak dapat berkomunikasi dengan node lain.
-
-### Penyebab
-
-Tombol Run Python biasa dapat menjalankan interpreter Python yang berbeda dari environment ROS 2. Akibatnya, modul `rclpy` dan dependensi ROS 2 belum tentu dapat dikenali.
-
-### Solusi
-
-Jalankan node melalui terminal Command Prompt yang telah mengaktifkan environment Pixi dan ROS 2.
-
-Gunakan perintah:
-
-```bat
-ros2 run ros2_smart_system nurse_alert_node
-```
-
-Pada terminal berbeda, jalankan:
-
-```bat
-ros2 run ros2_smart_system patient_call_node
-```
-
-Visual Studio Code digunakan untuk menulis serta mengedit kode, sedangkan proses build dan eksekusi node dilakukan melalui terminal ROS 2.
-
----
-
-## 11. Muncul Warning SSL_CERT_DIR pada Pixi
-
-### Kendala
-
-Saat menjalankan `pixi shell`, terkadang muncul warning:
-
-```text
-WARN ignoring SSL_CERT_DIR: no certificates found
-```
-
-### Penyebab
-
-Environment Pixi membaca variabel `SSL_CERT_DIR`, tetapi direktori sertifikat yang ditunjuk tidak berisi sertifikat yang dapat digunakan.
-
-### Solusi
-
-Apabila warning hanya muncul saat aktivasi environment dan perintah ROS 2 tetap berfungsi, proses dapat dilanjutkan.
-
-Hindari menjalankan `pixi shell` berulang kali pada terminal yang environment Pixi-nya sudah aktif.
-
-Periksa tanda environment aktif pada awal terminal:
-
-```text
-(pixi_ros2_lyrical)
-```
-
----
-
-## 12. RQT Graph Tidak Menampilkan Kedua Node
+## 10. RQT Graph Tidak Menampilkan Kedua Node
 
 ### Kendala
 
@@ -526,7 +468,7 @@ Hubungan yang diharapkan:
 
 ---
 
-## 13. Build Package Mengalami Kegagalan
+## 11. Build Package Mengalami Kegagalan
 
 ### Kendala
 
@@ -582,7 +524,7 @@ call install\local_setup.bat
 
 ---
 
-## 14. Pemeriksaan Akhir Sistem
+## 12. Pemeriksaan Akhir Sistem
 
 Setelah melakukan perbaikan apabila diperlukan, lakukan pemeriksaan untuk memastikan seluruh komponen sistem telah berjalan.
 
@@ -600,7 +542,7 @@ Setelah melakukan perbaikan apabila diperlukan, lakukan pemeriksaan untuk memast
 
 ---
 
-## 15. Kesimpulan Troubleshooting
+## 13. Kesimpulan Troubleshooting
 
 Berdasarkan proses pengembangan Virtual Nurse Call System, beberapa kendala terutama berkaitan dengan pengaturan environment ROS 2, penggunaan interpreter Python, instalasi Colcon, konfigurasi package, serta komunikasi antar-node.
 
