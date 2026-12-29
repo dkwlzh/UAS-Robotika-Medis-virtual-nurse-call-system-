@@ -677,7 +677,7 @@ Gambar berikut menunjukkan struktur package ROS 2 yang telah dibuat, termasuk fi
 
 Screenshot berikut menunjukkan proses Publisher menerima input keyboard serta mengirimkan status panggilan dan pembatalan.
 
-![Pengujian Publisher](images/publisher_test.png)
+![Pengujian Publisher](docs/images/publisher_test.png)
 
 ### 12.3 Pengujian Subscriber
 
