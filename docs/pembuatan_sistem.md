@@ -671,31 +671,31 @@ Seluruh screenshot disimpan pada folder `docs/images/`.
 
 Gambar berikut menunjukkan struktur package ROS 2 yang telah dibuat, termasuk file konfigurasi dan kedua node Python.
 
-![Struktur Folder Package](docs/images/package_tree.png)
+![Struktur Folder Package](images/package_tree.png)
 
 ### 12.2 Pengujian Publisher
 
 Screenshot berikut menunjukkan proses Publisher menerima input keyboard serta mengirimkan status panggilan dan pembatalan.
 
-![Pengujian Publisher](docs/images/publisher_test.png)
+![Pengujian Publisher](images/publisher_test.png)
 
 ### 12.3 Pengujian Subscriber
 
 Screenshot berikut menunjukkan Subscriber menerima pesan dari Publisher dan menampilkan notifikasi sesuai status panggilan pasien.
 
-![Pengujian Subscriber](docs/images/subscriber_test.png)
+![Pengujian Subscriber](images/subscriber_test.png)
 
 ### 12.4 Pengujian Keseluruhan Sistem
 
 Pengujian keseluruhan dilakukan dengan menjalankan Publisher dan Subscriber secara bersamaan untuk memastikan komunikasi serta respons kedua node berjalan sesuai rancangan.
 
-![Pengujian Keseluruhan Sistem](docs/images/system_test.png)
+![Pengujian Keseluruhan Sistem](images/system_test.png)
 
 ### 12.5 RQT Graph
 
 Gambar berikut merupakan hasil visualisasi komunikasi antara Publisher dan Subscriber melalui topic `/nurse_call`.
 
-![RQT Graph Virtual Nurse Call System](docs/images/rqt_graph.jpeg)
+![RQT Graph Virtual Nurse Call System](images/rqt_graph.jpeg)
 
 ## 13. Kesimpulan
 
