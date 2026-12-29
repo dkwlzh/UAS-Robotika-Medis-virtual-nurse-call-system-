@@ -683,19 +683,19 @@ Screenshot berikut menunjukkan proses Publisher menerima input keyboard serta me
 
 Screenshot berikut menunjukkan Subscriber menerima pesan dari Publisher dan menampilkan notifikasi sesuai status panggilan pasien.
 
-![Pengujian Subscriber](images/subscriber_test.png)
+![Pengujian Subscriber](docs/images/subscriber_test.png)
 
 ### 12.4 Pengujian Keseluruhan Sistem
 
 Pengujian keseluruhan dilakukan dengan menjalankan Publisher dan Subscriber secara bersamaan untuk memastikan komunikasi serta respons kedua node berjalan sesuai rancangan.
 
-![Pengujian Keseluruhan Sistem](images/system_test.png)
+![Pengujian Keseluruhan Sistem](docs/images/system_test.png)
 
 ### 12.5 RQT Graph
 
 Gambar berikut merupakan hasil visualisasi komunikasi antara Publisher dan Subscriber melalui topic `/nurse_call`.
 
-![RQT Graph Virtual Nurse Call System](images/rqt_graph.png)
+![RQT Graph Virtual Nurse Call System](docs/images/rqt_graph.jpeg)
 
 ## 13. Kesimpulan
 
