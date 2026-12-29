@@ -116,13 +116,13 @@ UAS-Robotika-Medis-virtual-nurse-call-system-/
             └── test/
 ```
 
-<p align="justify"> Folder `nurse_call_ws` berisi package ROS 2 yang digunakan untuk menjalankan Virtual Nurse Call System, sedangkan folder `docs` digunakan untuk menyimpan dokumentasi proyek dan screenshot hasil pengujian.
+Folder `nurse_call_ws` berisi package ROS 2 yang digunakan untuk menjalankan Virtual Nurse Call System, sedangkan folder `docs` digunakan untuk menyimpan dokumentasi proyek dan screenshot hasil pengujian.
 
 ## 8. Status Proyek
 
 <p align="justify"> Virtual Nurse Call System telah berhasil dikembangkan dan diuji menggunakan ROS 2 Lyrical dan bahasa pemrograman Python pada sistem operasi Windows.
 
-<p align="justify"> Sistem telah mengimplementasikan komunikasi Publisher-Subscriber melalui dua node utama, yaitu `patient_call_node` dan `nurse_alert_node`, yang saling berkomunikasi melalui topic `/nurse_call` dengan tipe pesan `std_msgs/msg/String`.
+Sistem telah mengimplementasikan komunikasi Publisher-Subscriber melalui dua node utama, yaitu `patient_call_node` dan `nurse_alert_node`, yang saling berkomunikasi melalui topic `/nurse_call` dengan tipe pesan `std_msgs/msg/String`.
 
 Berdasarkan hasil implementasi dan pengujian, sistem telah mencapai hasil sebagai berikut:
 
