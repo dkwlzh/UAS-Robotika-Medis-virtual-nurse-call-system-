@@ -34,13 +34,30 @@ Sistem menggunakan komunikasi publisher dan subscriber untuk mengirimkan informa
 
 ## 4. Gambaran Sistem
 
-Sistem terdiri atas dua node utama, yaitu: 
+### 4.1 Input dan Output Sistem
 
-- **Patient Call Node (`patient_call_node`):** Menerima input keyboard dan mengirimkan pesan pemanggilan atau pembatalan.
-- **Nurse Alert Node (`nurse_alert_node`):** Menerima pesan dan menampilkan notifikasi pada terminal.
+Virtual Nurse Call System menggunakan Graphical User Interface (GUI) sebagai antarmuka untuk menyimulasikan proses pemanggilan perawat.
 
-Kedua node berkomunikasi melalui topic `/nurse_call` menggunakan tipe pesan `std_msgs/msg/String`.
+Input diberikan melalui tombol yang tersedia pada GUI, sedangkan hasil pemrosesan ditampilkan dalam bentuk dashboard dan notifikasi status panggilan.
 
+| Komponen | Keterangan |
+|---|---|
+| Input | Tombol CALL dan CANCEL pada GUI |
+| Proses | Komunikasi Publisher dan Subscriber menggunakan ROS 2 |
+| Output | Dashboard GUI dan notifikasi status panggilan pada terminal |
+
+### 4.2 Fungsi GUI
+
+GUI digunakan sebagai antarmuka tambahan untuk mempermudah interaksi pengguna dengan sistem.
+
+Fitur GUI meliputi:
+- Tombol CALL untuk mengirim permintaan bantuan perawat.
+- Tombol CANCEL untuk membatalkan panggilan.
+- Pemilihan kamar pasien.
+- Tampilan status panggilan pasien.
+- Informasi jumlah panggilan.
+- Riwayat notifikasi panggilan.
+  
 ### Alur Kerja Sistem
 
 ![System Flow Virtual Nurse Call System](docs/images/system_flow2.png)
