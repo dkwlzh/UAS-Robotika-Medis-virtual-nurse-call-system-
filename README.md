@@ -77,23 +77,68 @@ Dokumentasi lengkap proyek dapat diakses melalui bagian berikut:
 
 ## 7. Struktur Repository
 
+<p align="justify"> Repository ini memiliki struktur folder yang disusun untuk memisahkan source code ROS 2 dan dokumentasi proyek. Susunan folder dibuat agar kode program, file konfigurasi, serta dokumentasi hasil pengujian mudah ditemukan.
+
+Struktur repository Virtual Nurse Call System adalah sebagai berikut:
+
 ```text
-virtual-nurse-call-system/
+UAS-Robotika-Medis-virtual-nurse-call-system-/
+│
 ├── README.md
+│
 ├── docs/
 │   ├── images/
+│   │   ├── package_tree.png
+│   │   ├── publisher_test.png
+│   │   ├── subscriber_test.png
+│   │   ├── system_test.png
+│   │   └── rqt_graph.png
+│   │
 │   ├── pendahuluan.md
 │   ├── instalasi.md
 │   ├── pembuatan_sistem.md
 │   └── troubleshooting.md
+│
 └── nurse_call_ws/
     └── src/
+        └── ros2_smart_system/
+            ├── package.xml
+            ├── setup.py
+            ├── setup.cfg
+            ├── resource/
+            │   └── ros2_smart_system
+            │
+            ├── ros2_smart_system/
+            │   ├── __init__.py
+            │   ├── patient_call_node.py
+            │   └── nurse_alert_node.py
+            │
+            └── test/
 ```
+
+<p align="justify"> Folder `nurse_call_ws` berisi package ROS 2 yang digunakan untuk menjalankan Virtual Nurse Call System, sedangkan folder `docs` digunakan untuk menyimpan dokumentasi proyek dan screenshot hasil pengujian.
 
 ## 8. Status Proyek
 
+<p align="justify"> Virtual Nurse Call System telah berhasil dikembangkan dan diuji menggunakan ROS 2 Lyrical dan bahasa pemrograman Python pada sistem operasi Windows.
+
+<p align="justify"> Sistem telah mengimplementasikan komunikasi Publisher-Subscriber melalui dua node utama, yaitu `patient_call_node` dan `nurse_alert_node`, yang saling berkomunikasi melalui topic `/nurse_call` dengan tipe pesan `std_msgs/msg/String`.
+
+Berdasarkan hasil implementasi dan pengujian, sistem telah mencapai hasil sebagai berikut:
+
+| No. | Komponen | Status | Hasil |
+|---|---|---|---|
+| 1 | Persiapan lingkungan ROS 2 | Berhasil | ROS 2 Lyrical dapat dijalankan |
+| 2 | Pembuatan package | Berhasil | Package `ros2_smart_system` berhasil dibuat |
+| 3 | Publisher Node | Berhasil | Input keyboard berhasil dikirimkan |
+| 4 | Subscriber Node | Berhasil | Pesan berhasil diterima dan diproses |
+| 5 | Pengujian CALL | Berhasil | Notifikasi pasien membutuhkan bantuan muncul |
+| 6 | Pengujian CANCEL | Berhasil | Notifikasi pembatalan panggilan muncul |
+| 7 | Komunikasi antar-node | Berhasil | Publisher dan Subscriber terhubung melalui topic `/nurse_call` |
+| 8 | Visualisasi RQT Graph | Berhasil | Hubungan komunikasi kedua node dapat ditampilkan |
+
 <p align="justify">
-Pengembangan Virtual Nurse Call System mencakup beberapa tahapan, yaitu persiapan lingkungan ROS 2, pembuatan package, implementasi node publisher dan subscriber, serta pengujian komunikasi antar-node. Dokumentasi implementasi dan hasil pengujian akan dilengkapi sesuai dengan perkembangan pengembangan sistem.
+Dengan demikian, Virtual Nurse Call System telah berhasil memenuhi kebutuhan utama proyek sebagai simulasi sistem pemanggilan perawat berbasis ROS 2. Dokumentasi proyek juga disusun untuk menjelaskan proses instalasi, pembuatan sistem, pengujian, serta penyelesaian kendala selama pengembangan.
 </p>
 
 ## 9. Batasan Sistem
