@@ -72,59 +72,59 @@ ROS 2 Lyrical dijalankan menggunakan environment Pixi.
 
 Buka Command Prompt, kemudian masuk ke direktori instalasi ROS 2:
 
-cd /d C:\dev\lyrical\ros2-windows 
+```cd /d C:\dev\lyrical\ros2-windows``` 
 
 Aktifkan environment Pixi:
 
-pixi shell
+```pixi shell```
 
 Selanjutnya, aktifkan environment ROS 2:
 
-call C:\dev\lyrical\ros2-windows\local_setup.bat
+```call C:\dev\lyrical\ros2-windows\local_setup.bat```
 
 Apabila muncul warning mengenai RTI Connext DDS tetapi perintah ROS 2 tetap dapat digunakan, proses dapat dilanjutkan. Pada lingkungan pengembangan ini, warning tersebut tidak menghalangi eksekusi sistem.
 
-Catatan: Jika terminal sudah menampilkan (pixi_ros2_lyrical), environment Pixi telah aktif sehingga perintah pixi shell tidak perlu dijalankan kembali.
+Catatan: Jika terminal sudah menampilkan `pixi_ros2_lyrical`, environment Pixi telah aktif sehingga perintah `pixi shell` tidak perlu dijalankan kembali.
 
 ### 3.2 Membuat Workspace
 
 Workspace dibuat menggunakan perintah:
 
-if not exist C:\dev\ros2_smart_ws mkdir C:\dev\ros2_smart_ws
+```if not exist C:\dev\ros2_smart_ws mkdir C:\dev\ros2_smart_ws```
 
 Kemudian buat direktori src:
 
-if not exist C:\dev\ros2_smart_ws\src mkdir C:\dev\ros2_smart_ws\src
+```if not exist C:\dev\ros2_smart_ws\src mkdir C:\dev\ros2_smart_ws\src```
 
 Masuk ke direktori src:
 
-cd /d C:\dev\ros2_smart_ws\src
+```cd /d C:\dev\ros2_smart_ws\src```
 
 Folder src digunakan sebagai tempat penyimpanan package ROS 2.
 
 ## 4. Pembuatan Package ROS 2
 
-Package dibuat menggunakan build type ament_python karena seluruh node dikembangkan menggunakan bahasa pemrograman Python.
+Package dibuat menggunakan build type `ament_python` karena seluruh node dikembangkan menggunakan bahasa pemrograman Python.
 
 Jalankan perintah berikut dari direktori src:
 
-ros2 pkg create --build-type ament_python --license Apache-2.0 ros2_smart_system --dependencies rclpy std_msgs
+```ros2 pkg create --build-type ament_python --license Apache-2.0 ros2_smart_system --dependencies rclpy std_msgs```
 
-Package yang dihasilkan bernama ros2_smart_system.
+Package yang dihasilkan bernama `ros2_smart_system`.
 
 Dependensi yang digunakan:
 
-rclpy: library Python untuk membuat dan menjalankan node ROS 2.
+`rclpy`: library Python untuk membuat dan menjalankan node ROS 2.
 
-std_msgs: menyediakan tipe pesan String untuk mengirimkan informasi panggilan pasien.
+`std_msgs`: menyediakan tipe pesan String untuk mengirimkan informasi panggilan pasien.
 
 Setelah package berhasil dibuat, struktur folder awal akan terbentuk secara otomatis.
 
 ## 5. Pembuatan Node Publisher
 
-Node Publisher diberi nama patient_call_node dan dibuat menggunakan file patient_call_node.py.
+Node Publisher diberi nama `patient_call_node` dan dibuat menggunakan file `patient_call_node.py`.
 
-Node ini berfungsi menerima input keyboard dari pengguna, kemudian mengirimkan perintah ke topic /nurse_call.
+Node ini berfungsi menerima input keyboard dari pengguna, kemudian mengirimkan perintah ke topic `/nurse_call`.
 
 ### 5.1 Pembuatan File Publisher
 
@@ -320,11 +320,41 @@ Respons Subscriber berdasarkan pesan yang diterima adalah sebagai berikut:
 
 Dengan demikian, Subscriber berfungsi sebagai penerima dan pemroses informasi status panggilan pasien yang dikirimkan oleh Publisher.
 
-## 7. Konfigurasi Package
+## 7. Pengembangan Graphical User Interface (GUI)
+
+Selain menggunakan komunikasi Publisher dan Subscriber, sistem dilengkapi dengan Graphical User Interface (GUI) sebagai antarmuka tambahan untuk mempermudah interaksi pengguna.
+
+GUI dikembangkan menggunakan Python Tkinter dan digunakan untuk menyimulasikan proses pemanggilan perawat melalui tampilan visual.
+
+### 7.1 Fitur GUI
+
+GUI menyediakan beberapa fitur utama sebagai berikut:
+
+| Komponen | Fungsi |
+|---|---|
+| Tombol CALL | Mengirim permintaan bantuan perawat |
+| Tombol CANCEL | Membatalkan panggilan pasien |
+| Pilihan kamar | Memilih kamar pasien |
+| Status panggilan | Menampilkan kondisi panggilan pasien |
+| Total panggilan | Menampilkan jumlah panggilan |
+| Panggilan terakhir | Menampilkan informasi waktu panggilan |
+| Riwayat notifikasi | Menampilkan catatan aktivitas panggilan |
+
+### 7.2 Input dan Output GUI
+
+Input diberikan melalui tombol CALL dan CANCEL yang tersedia pada antarmuka GUI. Perintah tersebut digunakan untuk mengirimkan status panggilan pasien melalui komunikasi ROS 2.
+
+Output ditampilkan melalui dashboard GUI berupa status panggilan, jumlah panggilan, informasi kamar, dan riwayat notifikasi. Selain itu, Subscriber juga menampilkan notifikasi status panggilan melalui terminal.
+
+### 7.3 Dokumentasi Pengujian GUI
+
+Dokumentasi hasil pengujian GUI, termasuk tampilan dashboard dan respons tombol CALL serta CANCEL, akan dilengkapi pada bagian pengujian GUI oleh anggota kelompok yang bertanggung jawab terhadap pengembangan antarmuka.
+
+## 8. Konfigurasi Package
 
 Setelah kedua node dibuat, konfigurasi package disesuaikan agar program dapat dikenali dan dijalankan menggunakan perintah ROS 2.
 
-### 7.1 Konfigurasi setup.py
+### 8.1 Konfigurasi setup.py
 
 File `setup.py` digunakan untuk mendaftarkan kedua node agar dapat dijalankan melalui perintah `ros2 run`.
 
@@ -341,7 +371,7 @@ entry_points={
 
 Konfigurasi tersebut menghubungkan nama executable dengan fungsi `main()` pada masing-masing file Python.
 
-### 7.2 Konfigurasi setup.cfg
+### 8.2 Konfigurasi setup.cfg
 
 File `setup.cfg` digunakan untuk menentukan lokasi penyimpanan executable package Python.
 
@@ -355,7 +385,7 @@ script_dir=$base/lib/ros2_smart_system
 install_scripts=$base/lib/ros2_smart_system
 ```
 
-### 7.3 Konfigurasi package.xml
+### 8.3 Konfigurasi package.xml
 
 File `package.xml` berfungsi menyimpan informasi package dan dependensi yang diperlukan.
 
@@ -376,11 +406,11 @@ Build type yang digunakan:
 
 `rclpy` digunakan untuk membuat node ROS 2 menggunakan Python, sedangkan `std_msgs` menyediakan tipe pesan `String` untuk komunikasi antar-node.
 
-## 8. Proses Build Package
+## 9. Proses Build Package
 
 Setelah pembuatan node dan konfigurasi package selesai, langkah selanjutnya adalah melakukan build menggunakan Colcon.
 
-### 8.1 Menjalankan Build
+### 9.1 Menjalankan Build
 
 Buka Command Prompt yang sudah mengaktifkan environment Pixi dan ROS 2.
 
@@ -407,7 +437,7 @@ Finished <<< ros2_smart_system
 Summary: 1 package finished
 ```
 
-### 8.2 Mengaktifkan Package
+### 9.2 Mengaktifkan Package
 
 Setelah proses build berhasil, aktifkan workspace menggunakan perintah:
 
@@ -415,7 +445,7 @@ Setelah proses build berhasil, aktifkan workspace menggunakan perintah:
 call install\local_setup.bat
 ```
 
-### 8.3 Memeriksa Executable Node
+### 9.3 Memeriksa Executable Node
 
 Untuk memastikan kedua node telah terdaftar, jalankan:
 
@@ -432,13 +462,13 @@ ros2_smart_system patient_call_node
 
 Apabila kedua executable muncul, package sudah dapat digunakan untuk menjalankan Publisher dan Subscriber.
 
-## 9. Menjalankan Virtual Nurse Call System
+## 10. Menjalankan Virtual Nurse Call System
 
 Sistem dijalankan menggunakan dua terminal Command Prompt yang berbeda agar Publisher dan Subscriber dapat berjalan secara bersamaan.
 
 Sebelum menjalankan setiap node pada terminal baru, environment Pixi, ROS 2, dan workspace harus diaktifkan terlebih dahulu.
 
-### 9.1 Terminal 1 - Menjalankan Subscriber
+### 10.1 Terminal 1 - Menjalankan Subscriber
 
 Buka Command Prompt pertama.
 
@@ -482,7 +512,7 @@ Setelah berhasil dijalankan, terminal akan menampilkan informasi bahwa Nurse Ale
 
 Biarkan terminal ini tetap berjalan agar dapat menerima pesan dari Publisher.
 
-### 9.2 Terminal 2 - Menjalankan Publisher
+### 10.2 Terminal 2 - Menjalankan Publisher
 
 Buka Command Prompt kedua.
 
@@ -524,7 +554,7 @@ ros2 run ros2_smart_system patient_call_node
 
 Setelah berhasil, terminal akan menampilkan menu Virtual Nurse Call System yang menyediakan tiga perintah utama, yaitu `CALL`, `CANCEL`, dan `EXIT`.
 
-### 9.3 Pengoperasian Sistem
+### 10.3 Pengoperasian Sistem
 
 Setelah Publisher dan Subscriber berjalan, pengguna dapat memasukkan perintah melalui terminal Publisher.
 
@@ -536,11 +566,11 @@ Setelah Publisher dan Subscriber berjalan, pengguna dapat memasukkan perintah me
 
 Setiap perintah dimasukkan melalui keyboard dan diakhiri dengan menekan tombol Enter.
 
-## 10. Pengujian Komunikasi Antar-Node
+## 11. Pengujian Komunikasi Antar-Node
 
 Pengujian dilakukan untuk memastikan komunikasi antara Publisher dan Subscriber melalui topic ROS 2 berjalan dengan baik.
 
-### 10.1 Pemeriksaan Node
+### 11.1 Pemeriksaan Node
 
 Untuk mengetahui node yang sedang berjalan, gunakan perintah:
 
@@ -557,7 +587,7 @@ Hasil yang diharapkan:
 
 Hasil tersebut menunjukkan bahwa kedua node telah aktif dalam sistem ROS 2.
 
-### 10.2 Pemeriksaan Topic
+### 11.2 Pemeriksaan Topic
 
 Untuk memeriksa topic yang digunakan, jalankan:
 
@@ -571,7 +601,7 @@ Topic yang harus muncul:
 /nurse_call
 ```
 
-### 10.3 Pemeriksaan Tipe Pesan dan Koneksi
+### 11.3 Pemeriksaan Tipe Pesan dan Koneksi
 
 Untuk memeriksa tipe pesan serta jumlah Publisher dan Subscriber, jalankan:
 
@@ -589,7 +619,7 @@ Subscription count: 1
 
 Informasi tersebut menunjukkan bahwa terdapat satu Publisher dan satu Subscriber yang menggunakan topic `/nurse_call`.
 
-### 10.4 Pengujian Perintah CALL
+### 11.4 Pengujian Perintah CALL
 
 Pengujian pertama dilakukan dengan memasukkan perintah berikut pada terminal Publisher:
 
@@ -607,7 +637,7 @@ PASIEN MEMBUTUHKAN BANTUAN PERAWAT!
 
 Pengujian ini menunjukkan bahwa perintah panggilan pasien berhasil dikirim dan diterima oleh Subscriber.
 
-### 10.5 Pengujian Perintah CANCEL
+### 11.5 Pengujian Perintah CANCEL
 
 Pengujian kedua dilakukan dengan memasukkan:
 
@@ -625,7 +655,7 @@ PANGGILAN PASIEN TELAH DIBATALKAN.
 
 Pengujian ini menunjukkan bahwa proses pembatalan panggilan dapat diterima dan diproses oleh Subscriber.
 
-### 10.6 Hasil Pengujian
+### 11.6 Hasil Pengujian
 
 | No. | Input | Hasil yang Diharapkan | Keterangan |
 |---|---|---|---|
@@ -635,7 +665,7 @@ Pengujian ini menunjukkan bahwa proses pembatalan panggilan dapat diterima dan d
 
 Berdasarkan pengujian yang dilakukan, Publisher berhasil mengirimkan pesan panggilan dan pembatalan, sedangkan Subscriber berhasil menerima pesan dan menampilkan notifikasi yang sesuai.
 
-## 11. Visualisasi Menggunakan RQT Graph
+## 12. Visualisasi Menggunakan RQT Graph
 
 RQT Graph digunakan untuk memvisualisasikan hubungan komunikasi antara node Publisher dan Subscriber pada ROS 2.
 
@@ -662,43 +692,43 @@ Hubungan komunikasi yang diharapkan:
 
 Visualisasi tersebut menunjukkan bahwa `patient_call_node` berperan sebagai Publisher, sedangkan `nurse_alert_node` berperan sebagai Subscriber. Keduanya berkomunikasi melalui topic `/nurse_call`.
 
-## 12. Dokumentasi Hasil Pengujian
+## 13. Dokumentasi Hasil Pengujian
 
 Dokumentasi visual digunakan untuk menunjukkan hasil pembuatan dan pengujian Virtual Nurse Call System.
 
 Seluruh screenshot disimpan pada folder `docs/images/`.
 
-### 12.1 Struktur Folder Package
+### 13.1 Struktur Folder Package
 
 Gambar berikut menunjukkan struktur package ROS 2 yang telah dibuat, termasuk file konfigurasi dan kedua node Python.
 
 ![Struktur Folder Package](images/package_tree.png)
 
-### 12.2 Pengujian Publisher
+### 13.2 Pengujian Publisher
 
 Screenshot berikut menunjukkan proses Publisher menerima input keyboard serta mengirimkan status panggilan dan pembatalan.
 
 ![Pengujian Publisher](images/publisher_test.png)
 
-### 12.3 Pengujian Subscriber
+### 13.3 Pengujian Subscriber
 
 Screenshot berikut menunjukkan Subscriber menerima pesan dari Publisher dan menampilkan notifikasi sesuai status panggilan pasien.
 
 ![Pengujian Subscriber](images/subscriber_test.png)
 
-### 12.4 Pengujian Keseluruhan Sistem
+### 13.4 Pengujian Keseluruhan Sistem
 
 Pengujian keseluruhan dilakukan dengan menjalankan Publisher dan Subscriber secara bersamaan untuk memastikan komunikasi serta respons kedua node berjalan sesuai rancangan.
 
 ![Pengujian Keseluruhan Sistem](images/system_test.png)
 
-### 12.5 RQT Graph
+### 13.5 RQT Graph
 
 Gambar berikut merupakan hasil visualisasi komunikasi antara Publisher dan Subscriber melalui topic `/nurse_call`.
 
 ![RQT Graph Virtual Nurse Call System](images/rqt_graph.jpeg)
 
-## 13. Kesimpulan
+## 14. Kesimpulan
 
 Virtual Nurse Call System berhasil dikembangkan menggunakan ROS 2 dan Python dengan menerapkan komunikasi Publisher-Subscriber.
 
