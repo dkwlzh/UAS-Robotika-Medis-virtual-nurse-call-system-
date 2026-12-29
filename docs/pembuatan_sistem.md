@@ -2,62 +2,63 @@
 
 ## 1. Gambaran Umum Sistem
 
-Virtual Nurse Call System merupakan sistem simulasi pemanggilan perawat di rumah sakit yang dikembangkan menggunakan Robot Operating System 2 (ROS 2) dan bahasa pemrograman Python.
+Virtual Nurse Call System merupakan simulasi sistem pemanggilan perawat menggunakan ROS 2 dan Python. Sistem dikembangkan dengan memanfaatkan komunikasi Publisher-Subscriber serta antarmuka Graphical User Interface (GUI).
 
-Sistem ini dirancang untuk menyimulasikan proses pasien meminta bantuan perawat melalui input keyboard. Perintah yang dimasukkan akan dikirimkan melalui komunikasi Publisher-Subscriber pada ROS 2, kemudian diterima oleh node Subscriber untuk menampilkan notifikasi pada terminal.
+Input utama sistem dilakukan melalui tombol CALL dan CANCEL pada GUI. Perintah tersebut digunakan untuk menyimulasikan pasien yang meminta bantuan perawat atau membatalkan panggilan.
 
-Sistem terdiri dari dua node utama:
+Sistem utama terdiri dari dua node, yaitu:
 
-1. **`patient_call_node` (Publisher):** menerima input keyboard dan mengirimkan pesan panggilan atau pembatalan melalui topic ROS 2.
-2. **`nurse_alert_node` (Subscriber):** menerima pesan dari Publisher dan menampilkan notifikasi status panggilan pasien pada terminal.
+1. **`patient_call_node` (Publisher):** bertugas mengirimkan informasi status panggilan pasien melalui topic ROS 2.
+2. **`nurse_alert_node` (Subscriber):** menerima pesan dari Publisher dan menampilkan notifikasi status panggilan pada terminal.
 
-Sistem dibuat secara virtual tanpa menggunakan sensor, Arduino, ESP32, maupun perangkat keras tambahan.
+GUI digunakan sebagai antarmuka tambahan untuk memberikan input dan menampilkan informasi status panggilan melalui dashboard.
 
-## 2. Arsitektur dan Alur Kerja Sistem
+## 2. Alur Kerja Sistem
 
-Alur kerja Virtual Nurse Call System dimulai ketika pengguna memasukkan perintah melalui keyboard pada terminal Publisher.
-
-Perintah yang diterima Publisher kemudian dikirimkan melalui topic `/nurse_call` menggunakan tipe pesan `std_msgs/msg/String`. Selanjutnya, Subscriber menerima pesan tersebut dan memprosesnya untuk menampilkan notifikasi sesuai status panggilan.
+Alur kerja sistem dimulai ketika pengguna menekan tombol CALL atau CANCEL pada GUI. Perintah tersebut kemudian diteruskan melalui komunikasi ROS 2 untuk diproses oleh node yang terkait.
 
 ### 2.1 Diagram Alur Sistem
 
 ```text
-       INPUT KEYBOARD
+          INPUT GUI
+              |
+       -------------
+       |           |
+      CALL       CANCEL
+       |           |
+       -------------
               |
               v
-      PATIENT_CALL_NODE
-          Publisher
+     KOMUNIKASI ROS 2
               |
               v
-         /nurse_call
-      std_msgs/msg/String
+    PUBLISHER NODE
+  patient_call_node
               |
               v
-       NURSE_ALERT_NODE
-          Subscriber
+       /nurse_call
               |
               v
-      NOTIFIKASI TERMINAL
+    SUBSCRIBER NODE
+   nurse_alert_node
               |
-       -----------------
-       |               |
-    CALL             CANCEL
-       |               |
-       v               v
- Pasien membutuhkan  Panggilan pasien
- bantuan perawat     dibatalkan
+       -------------
+       |           |
+       v           v
+   DASHBOARD    NOTIFIKASI
+      GUI        TERMINAL
 ```
 
-### 2.2 Komponen Komunikasi
+### 2.2 Input dan Output Sistem
 
-| Komponen | Nama | Fungsi |
-|---|---|---|
-| Publisher | `patient_call_node` | Menerima input keyboard dan mengirimkan pesan |
-| Subscriber | `nurse_alert_node` | Menerima pesan dan menampilkan notifikasi |
-| Topic | `/nurse_call` | Jalur komunikasi antarnode |
-| Message Type | `std_msgs/msg/String` | Format pesan berupa teks |
-| Input | Keyboard | Memasukkan perintah panggilan |
-| Output | Terminal | Menampilkan notifikasi status panggilan
+| Komponen | Keterangan |
+|---|---|
+| Input | Tombol CALL dan CANCEL pada GUI |
+| Publisher | `patient_call_node` |
+| Subscriber | `nurse_alert_node` |
+| Topic | `/nurse_call` |
+| Message Type | `std_msgs/msg/String` |
+| Output | Dashboard GUI dan notifikasi status panggilan pada terminal |
 
 ## 3. Persiapan Workspace ROS 2
 
