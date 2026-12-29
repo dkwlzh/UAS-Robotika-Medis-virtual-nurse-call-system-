@@ -57,7 +57,7 @@ Perintah yang diterima Publisher kemudian dikirimkan melalui topic `/nurse_call`
 | Topic | `/nurse_call` | Jalur komunikasi antarnode |
 | Message Type | `std_msgs/msg/String` | Format pesan berupa teks |
 | Input | Keyboard | Memasukkan perintah panggilan |
-| Output | Terminal | Men
+| Output | Terminal | Menampilkan notifikasi status panggilan
 
 3. Persiapan Workspace ROS 2
 
@@ -71,7 +71,7 @@ ROS 2 Lyrical dijalankan menggunakan environment Pixi.
 
 Buka Command Prompt, kemudian masuk ke direktori instalasi ROS 2:
 
-cd /d C:\dev\lyrical\ros2-windows
+cd /d C:\dev\lyrical\ros2-windows 
 
 Aktifkan environment Pixi:
 
