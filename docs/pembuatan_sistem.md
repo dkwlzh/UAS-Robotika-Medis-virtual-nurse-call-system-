@@ -671,7 +671,7 @@ Seluruh screenshot disimpan pada folder `docs/images/`.
 
 Gambar berikut menunjukkan struktur package ROS 2 yang telah dibuat, termasuk file konfigurasi dan kedua node Python.
 
-![Struktur Folder Package](images/package_tree.png)
+![Struktur Folder Package](docs/images/package_tree.png)
 
 ### 12.2 Pengujian Publisher
 
