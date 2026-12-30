@@ -69,7 +69,7 @@ RQT Graph menunjukkan hubungan komunikasi antara node publisher dan subscriber p
 
 ## Tampilan GUI Sistem
 Antarmuka GUI digunakan untuk mempermudah pengguna dalam melakukan interaksi dengan sistem. GUI menyediakan tombol pemanggilan perawat, pembatalan panggilan, serta informasi status panggilan pasien.
-![Tampilan GUI](docs/images/tampilan20%GUI.png)
+![Tampilan GUI Nurse Station](docs/images/tampilan%20GUI.png)
 
 ## 5. Teknologi yang Digunakan
 
