@@ -1,4 +1,3 @@
-
 # Virtual Nurse Call System
 
 **Simulasi Sistem Pemanggilan Perawat Berbasis Robot Operating System 2 (ROS 2)**
