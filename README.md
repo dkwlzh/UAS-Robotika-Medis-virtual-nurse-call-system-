@@ -1,4 +1,4 @@
-# Virtual Nurse Call System
+<img width="933" height="1000" alt="image" src="https://github.com/user-attachments/assets/c3004d37-f0bd-42f5-b193-771bda8870fd" /># Virtual Nurse Call System
 
 
 **Simulasi Sistem Pemanggilan Perawat Berbasis Robot Operating System 2 (ROS 2)**
@@ -67,6 +67,11 @@ Fitur GUI meliputi:
 RQT Graph menunjukkan hubungan komunikasi antara node publisher dan subscriber pada sistem.</p>
 
 ![RQT Graph Virtual Nurse Call System](docs/images/rqt_graph.jpeg)
+## Tampilan GUI Sistem
+
+Antarmuka GUI digunakan untuk mempermudah pengguna dalam melakukan interaksi dengan sistem. GUI menyediakan tombol pemanggilan perawat, pembatalan panggilan, serta informasi status panggilan pasien.
+
+![Tampilan GUI Sistem](images/tampilan_GUI.png)
 
 ## 5. Teknologi yang Digunakan
 
