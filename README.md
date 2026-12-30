@@ -67,11 +67,10 @@ Fitur GUI meliputi:
 RQT Graph menunjukkan hubungan komunikasi antara node publisher dan subscriber pada sistem.</p>
 
 ![RQT Graph Virtual Nurse Call System](docs/images/rqt_graph.jpeg)
+
 ## Tampilan GUI Sistem
-
 Antarmuka GUI digunakan untuk mempermudah pengguna dalam melakukan interaksi dengan sistem. GUI menyediakan tombol pemanggilan perawat, pembatalan panggilan, serta informasi status panggilan pasien.
-
-![Tampilan GUI Sistem](images/tampilan_GUI.png)
+![Tampilan GUI Sistem](images/tampilan-GUI.png)
 
 ## 5. Teknologi yang Digunakan
 
